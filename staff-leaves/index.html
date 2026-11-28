@@ -112,10 +112,11 @@ window.OPD_GATE_READY=check();
 
   <section class="card" id="request">
     <h2>طلب إجازة</h2>
-    <p class="muted">اختر اسمك واكتب رقمك الوظيفي. أول مرة تقدّم يُحفظ رقمك، وبعدها لازم يطابق اسمك. الطلب يوصل لمدير العيادات الخارجية للاعتماد.</p>
-    <form id="leaveForm" class="grid" novalidate>
-      <div><label for="who">الاسم</label><select id="who" required><option value="">— اختر اسمك —</option></select></div>
-      <div><label for="empno">الرقم الوظيفي</label><input id="empno" inputmode="numeric" autocomplete="off" required /></div>
+    <p class="muted">يُقدَّم الطلب باسمك المسجل في منصة العيادات الخارجية، ويوصل لمدير العيادات الخارجية للاعتماد.</p>
+    <p id="reqState" class="msg" role="status" aria-live="polite">جارٍ التحقق من بياناتك…</p>
+    <form id="leaveForm" class="grid hidden" novalidate>
+      <div><label>الاسم</label><div id="meName" style="padding: 9px 0; font-weight: 600"></div></div>
+      <div id="empBox" class="hidden"><label for="empno">الرقم الوظيفي (يُطلب مرة واحدة)</label><input id="empno" inputmode="numeric" autocomplete="off" /></div>
       <div class="full">
         <label id="typeLabel">نوع الإجازة</label>
         <div class="types" role="radiogroup" aria-labelledby="typeLabel">
@@ -248,12 +249,18 @@ window.OPD_GATE_READY=check();
   /* طلب الإجازة */
   const msg = (t, ok) => { $("msg").textContent = t || ""; $("msg").className = "msg " + (ok ? "ok" : "bad"); };
   const norm = (v) => String(v || "").replace(/[٠-٩]/g, (c) => c.charCodeAt(0) - 1632).replace(/[۰-۹]/g, (c) => c.charCodeAt(0) - 1776).replace(/\D/g, "");
-  async function loadNames() {
+  let NEEDS_EMP = false;
+  async function loadMe() {
     try {
-      const list = await rpc("opd_team_names");
-      for (const s of list) $("who").add(new Option(s.name, s.id));
-      try { const saved = localStorage.getItem("opd-leave-who"); if (saved) $("who").value = saved; } catch (e) {}
-    } catch (e) { msg(e.message); }
+      const me = await rpc("opd_leave_me");
+      if (!me || !me.ok) { $("reqState").textContent = (me && me.message) || "تعذّر التحقق من بياناتك."; $("reqState").className = "msg bad"; return; }
+      $("meName").textContent = me.name;
+      NEEDS_EMP = !!me.needs_employee_no;
+      $("empBox").classList.toggle("hidden", !NEEDS_EMP);
+      $("reqState").textContent = NEEDS_EMP ? "أكمل رقمك الوظيفي مرة واحدة، ويُحفظ لطلباتك القادمة." : "";
+      $("reqState").className = "msg";
+      $("leaveForm").classList.remove("hidden");
+    } catch (e) { $("reqState").textContent = e.message; $("reqState").className = "msg bad"; }
   }
   function syncDays() {
     const f = $("from").value, t = $("to").value;
@@ -263,15 +270,19 @@ window.OPD_GATE_READY=check();
   $("from").oninput = $("to").oninput = syncDays;
   $("leaveForm").onsubmit = async (e) => {
     e.preventDefault();
-    const who = $("who").value, no = norm($("empno").value), f = $("from").value, t = $("to").value;
-    if (!who) return msg("اختر اسمك من القائمة");
-    if (no.length < 4) return msg("اكتب رقمك الوظيفي");
+    const no = norm($("empno").value), f = $("from").value, t = $("to").value;
+    if (NEEDS_EMP && no.length < 4) return msg("اكتب رقمك الوظيفي");
     if (!f || !t) return msg("حدد تاريخ البداية والنهاية");
     if (t < f) return msg("تاريخ النهاية لازم يكون بعد البداية أو نفسها");
     $("send").disabled = true;
     try {
-      await rpc("opd_team_leave_submit", { p_staff: who, p_empno: no, p_type: document.querySelector('input[name="type"]:checked').value, p_from: f, p_to: t, p_note: $("note").value });
-      try { localStorage.setItem("opd-leave-who", who); } catch (e) {}
+      if (NEEDS_EMP) {
+        await rpc("opd_leave_profile_save", { p_empno: no });
+        NEEDS_EMP = false;
+        $("empBox").classList.add("hidden");
+        $("reqState").textContent = "";
+      }
+      await rpc("opd_leave_submit", { p_type: document.querySelector('input[name="type"]:checked').value, p_from: f, p_to: t, p_note: $("note").value });
       msg("وصل طلبك وهو بانتظار اعتماد مدير العيادات الخارجية.", true);
       $("from").value = $("to").value = $("note").value = "";
       syncDays();
@@ -281,10 +292,8 @@ window.OPD_GATE_READY=check();
   };
   const ST = { pending: "بانتظار الاعتماد", approved: "معتمدة", rejected: "مرفوضة" };
   async function showMine() {
-    const who = $("who").value, no = norm($("empno").value);
-    if (!who || no.length < 4) return msg("اختر اسمك واكتب رقمك الوظيفي");
     try {
-      const rows = await rpc("opd_team_leave_mine", { p_staff: who, p_empno: no });
+      const rows = await rpc("opd_leave_mine");
       msg("");
       const year = today().slice(0, 4);
       const ok = rows.filter((r) => r.status === "approved" && r.start.slice(0, 4) === year);
@@ -315,8 +324,7 @@ window.OPD_GATE_READY=check();
 
   loadMonth();
   Promise.resolve(window.OPD_GATE_READY).finally(() => {
-    if (window.OPD_LEAVE_ELIGIBLE === true) loadNames();
-    else $("request").classList.add("hidden");
+    loadMe();
   });
 })();
 </script>
