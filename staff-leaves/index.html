@@ -240,7 +240,10 @@ window.OPD_GATE_READY=check();
     try {
       const data = await rpc("opd_team_month", { p_from: from });
       $("schedule").replaceChildren(rosterGrid(from, data.roster, data.leaves));
-    } catch (e) { $("schedule").replaceChildren(el("p", e.message, "msg bad")); }
+    } catch (e) {
+      const login = /permission|jwt|معتمد|denied/i.test(e.message);
+      $("schedule").replaceChildren(el("p", login ? "سجّل دخولك بحساب المنصة لعرض جدول الفريق." : e.message, "msg bad"));
+    }
   }
   $("prev").onclick = () => { from = add(from, -28); loadMonth(); };
   $("next").onclick = () => { from = add(from, 28); loadMonth(); };
