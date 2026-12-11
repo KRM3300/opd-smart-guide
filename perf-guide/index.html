@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="#0f3a57" />
+<meta name="robots" content="noindex" />
+<title>دليل تقييم الأداء: كيف يُحسب | دليل الموظف الذكي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #1c2e45; --soft: #5b6b7a; --line: #dbe3ea; --line2: #b8c6d3; --bg: #f2f5f8; --card: #fff; --act: #0f5a87; --pos: #1f7a45; --neg: #b42318; --warn: #8a5a00; --warn-bg: #fff4dc; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "IBM Plex Sans Arabic", system-ui, Tahoma, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.75; font-size: 16px; }
+  .wrap { max-width: 980px; margin: auto; padding: 18px 16px 40px; }
+  a { color: var(--act); }
+  h2 { font-size: 20px; margin: 0 0 8px; }
+  h3 { font-size: 16.5px; margin: 18px 0 6px; }
+  p { margin: 6px 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin: 14px 0; }
+  .muted { color: var(--soft); font-size: 14px; }
+  .note { background: var(--warn-bg); color: var(--warn); border-radius: 10px; padding: 8px 12px; font-size: 14.5px; }
+  .tw { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 14.5px; margin: 6px 0; }
+  th, td { border-bottom: 1px solid var(--line); padding: 7px 8px; text-align: start; vertical-align: top; }
+  th { background: #e8f0f6; font-weight: 600; }
+  .pos { color: var(--pos); font-weight: 600; } .neg { color: var(--neg); font-weight: 600; }
+  .tag { display: inline-block; font-size: 12px; border: 1px solid var(--line2); border-radius: 999px; padding: 0 8px; margin-inline-start: 4px; color: var(--soft); white-space: nowrap; }
+  .formula { direction: rtl; background: #f7fafc; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font-weight: 600; }
+  ol, ul { padding-inline-start: 22px; margin: 6px 0; }
+  li { margin: 3px 0; }
+  nav.toc a { display: inline-block; margin: 3px 6px 3px 0; padding: 4px 10px; border: 1px solid var(--line2); border-radius: 999px; text-decoration: none; font-size: 14px; background: #fff; }
+  .hidden { display: none !important; }
+  .credit { direction: ltr; text-align: center; margin: 28px auto 0; padding-top: 12px; border-top: 1px solid var(--line); max-width: 340px; line-height: 1.6; }
+  .credit div, .credit span { color: var(--soft); font-size: 14px; }
+  .credit strong { display: block; font-size: 17px; }
+  header.site-header{background:#0f3a57;color:#fff;border-bottom:4px solid #1691cf}header.site-header .hwrap{display:flex;align-items:center;gap:20px;max-width:980px;margin:auto;padding:20px 16px}.site-logo{display:block;height:76px;width:auto;flex:0 0 auto;padding:8px 10px;background:#fff;border-radius:10px}.site-titles{flex:1 1 auto;min-width:0}.site-titles .crumb{display:block;font-size:13px;color:#b7d3e6;margin-bottom:2px}.site-titles h1{margin:0;color:#fff;font-size:clamp(22px,4.2vw,30px);line-height:1.35}.site-titles p{margin:4px 0 0;font-size:14px;color:#b7d3e6;line-height:1.7}.site-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}.site-actions a.back{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:10px;color:#fff!important;text-decoration:none;border:1px solid rgb(255 255 255 / .35);font-size:14px;font-weight:600}.site-actions svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}@media(max-width:640px){header.site-header .hwrap{flex-wrap:wrap;gap:12px;padding:14px 16px 18px}.site-logo{height:58px;padding:6px 8px}.site-titles{order:3;flex-basis:100%}.site-actions{margin-inline-start:auto}}
+  @media print { header.site-header, nav.toc, .site-actions { display: none; } .card { break-inside: avoid; border: 0; } }
+</style>
+</head>
+<body>
+<header class="site-header"><div class="hwrap"><img class="site-logo" src="https://krm3300.github.io/outpatient-clinics-portal/assets/logo.webp" width="220" height="144" alt="شعار مستشفى الرس العام"><div class="site-titles"><span class="crumb">مستشفى الرس العام · العيادات الخارجية</span><h1>دليل تقييم الأداء: كيف يُحسب</h1><p>الجدارات والبنود وقواعد الاحتساب والمهام الدورية، كما تعمل في المنصة الآن.</p></div><div class="site-actions"><a class="back" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span>العودة للدليل</span></a></div></div></header>
+
+<main class="wrap">
+  <div id="gate" class="card"><p id="gateMsg">جارٍ التحقق من صلاحيتك…</p><p><a href="https://krm3300.github.io/outpatient-clinics-portal/">تسجيل الدخول في المنصة</a></p></div>
+
+  <div id="doc" class="hidden">
+    <p class="note" id="state"></p>
+    <nav class="toc" aria-label="المحتويات">
+      <a href="#s1">مكونات التقييم</a><a href="#s2">الجدارات والأوزان</a><a href="#s3">طريقة الاحتساب</a><a href="#s4">البنود</a>
+      <a href="#s5">المبادرات والتعلم</a><a href="#s6">المهام الدورية</a><a href="#s7">من يطّلع على ماذا</a><a href="#s8">سجل التعديلات</a>
+    </nav>
+
+    <section class="card" id="s1">
+      <h2>1. مكونات التقييم في موارد</h2>
+      <p class="formula">الدرجة النهائية = (درجة الأهداف + درجة الجدارات) ÷ 2</p>
+      <ul>
+        <li><b>الأهداف:</b> 5 أهداف بوزن متساوٍ لكل موظف من مكتبة أهداف العيادات الخارجية، وتُحسب قيمها من بيانات المنصة. (تُضاف للمنصة في مرحلة لاحقة.)</li>
+        <li><b>الجدارات:</b> تُحسب في المنصة طوال السنة من التقارير الداخلية والمبادرات والتعلم، كما في الأقسام التالية.</li>
+      </ul>
+      <p id="period" class="muted"></p>
+    </section>
+
+    <section class="card" id="s2">
+      <h2>2. الجدارات وأوزانها</h2>
+      <p>لكل موظف نموذج واحد يحدده المدير في لوحة التقييم: نموذج الموظفين (3 جدارات) أو نموذج القيادات (8 جدارات) لمن يظهر له في موارد.</p>
+      <div class="tw"><table id="compTbl"></table></div>
+      <p class="formula">المعدل = مجموع (درجة كل جدارة × وزنها) ÷ مجموع الأوزان</p>
+      <p class="muted">مثال: النتائج والجودة 3.50، العمل الجماعي 3.00، الاحترافية 2.75 ← المعدل = (3.50×34 + 3.00×33 + 2.75×33) ÷ 100 = 3.09 (ملائم).</p>
+    </section>
+
+    <section class="card" id="s3">
+      <h2>3. طريقة الاحتساب</h2>
+      <ol id="rules"></ol>
+      <h3>تحويل الدرجة إلى مستوى موارد</h3>
+      <div class="tw"><table>
+        <tr><th>درجة الجدارة في المنصة</th><th>المستوى في موارد</th></tr>
+        <tr><td>4.50 فأعلى</td><td>يُظهر الجدارة بشكل دائم</td></tr>
+        <tr><td>3.50 إلى 4.49</td><td>يُظهر الجدارة بشكل متكرر</td></tr>
+        <tr><td>2.50 إلى 3.49</td><td>يُظهر الجدارة بشكل ملائم</td></tr>
+        <tr><td>1.50 إلى 2.49</td><td>يُظهر الجدارة بشكل جزئي</td></tr>
+        <tr><td>أقل من 1.50</td><td>يُظهر الجدارة بشكل نادر</td></tr>
+      </table></div>
+      <p class="muted">مثال: موظف عليه في الاحترافية تقريران إيجابيان (بند واحد في كل تقرير) وتأخير مسجل واحد وخروج بدون إذن مرة: 3 + 0.25 + 0.25 − 0.25 − 0.50 = 2.75 (ملائم).</p>
+    </section>
+
+    <section class="card" id="s4">
+      <h2>4. البنود لكل جدارة</h2>
+      <p>كل بند يُختار في التقرير الداخلي يُحسب بقيمته: يُضاف في الإيجابي ويُخصم في السلبي. <span class="tag">آلي</span> يُحسب من بيانات المنصة ولا يُكتب يدوياً، <span class="tag">حضور</span> لا يُحتسب في شهر فيه إجازة معتمدة 15 يوماً فأكثر، <span class="tag">مشرفين</span> لمن فئته مشرف أو نموذجه القيادات.</p>
+      <div id="itemsBox"></div>
+      <h3>بنود نموذج 2026 (ربط التقارير القديمة)</h3>
+      <p class="muted">التقارير المكتوبة في الدورة الجديدة ببنود نموذج 2026 تُحسب بهذا الربط:</p>
+      <div class="tw"><table id="legacyTbl"></table></div>
+    </section>
+
+    <section class="card" id="s5">
+      <h2>5. المبادرات والتعلم المعتمدة</h2>
+      <p>يرفعها الموظف من صفحة تقييم الأداء، ولا تُحتسب إلا بعد اعتماد المدير. تُحسب لكل مشارك فيها.</p>
+      <div class="tw"><table>
+        <tr><th>النوع</th><th>الجدارة</th><th>القيمة</th></tr>
+        <tr><td>مبادرة تحسين، كتابة إجراء، شرح مبسط في منطقة العمل</td><td>التركيز على النتائج والجودة</td><td class="pos">+0.25 لكل واحدة</td></tr>
+        <tr><td>محاضرة داخلية قدّمها للفريق</td><td>العمل الجماعي والتواصل</td><td class="pos">+0.25</td></tr>
+        <tr><td>محاضرة حضرها أو دورة</td><td>الاحترافية</td><td class="pos">+0.25 لكل 5 ساعات أو جزء منها (1–5 ساعات 0.25، 6–10 ساعات 0.50). الدورة بلا ساعات: اليوم = ساعتان</td></tr>
+      </table></div>
+      <p class="muted">المطلوب من كل موظف مبادرة تحسين واحدة معتمدة على الأقل في السنة (هدف في موارد مستهدفه 1).</p>
+    </section>
+
+    <section class="card" id="s6">
+      <h2>6. المهام الدورية في صفحة المهام</h2>
+      <ul>
+        <li><b>الاستحقاق:</b> لكل مهمة تاريخ ووقت اختياري. إذا الوقت فاضي فالاستحقاق 11:59 م من نفس اليوم. المهمة «متأخرة» إذا فات وقت استحقاقها وما انقفلت.</li>
+        <li><b>«تُحتسب في التقييم»:</b> علامة يضعها المدير فقط. المهام الشخصية ومهام «مواعيد تحتاج حجز» لا تُعلَّم.</li>
+        <li><b>الجدول الدوري:</b> يحدد المدير العنوان والمكلَّف وأيام البداية (الافتراضي الأحد إلى الخميس) أو يوم الشهر، ووقت الاستحقاق، وبعد كم يوم يستحق (نفس اليوم، أو اليوم التالي للوردية الليلية 7:30 م – 7:30 ص، أو بعد يومين لوردية الجمعة والسبت 48 ساعة).</li>
+        <li><b>الإنشاء:</b> تنشأ مهمة كل يوم من أيام الجدول تلقائياً حتى لو ما انقفلت السابقة. التشغيل مع فحص الفترات كل 15 دقيقة، ومرة واحدة فقط لكل يوم.</li>
+        <li><b>الإجازة:</b> إذا المكلَّف في إجازة معتمدة في دليل الموظف ذلك اليوم، ما تنشأ له المهمة ويُسجَّل التخطي بسببه.</li>
+        <li><b>السجل:</b> كل تغيير في الحالة أو المكلَّف أو الموعد أو علامة التقييم يُسجَّل: من غيّر، ومتى، ومن أي قيمة لأي قيمة. ويُسجَّل «أنجزها» عند الإقفال. السجل لا يُعدَّل ولا يُحذف.</li>
+        <li><b>المرحلة التالية (غير مفعّلة الآن):</b> تقرير سلبي آلي على الاحترافية للمهمة المعلّمة المتأخرة، مع استثناء الإجازة وإعادة الإسناد قبل الموعد وتعطل نظام معلن، وحق التبرير خلال يوم عمل.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="s7">
+      <h2>7. من يطّلع على ماذا</h2>
+      <div class="tw"><table>
+        <tr><th>المستخدم</th><th>يطّلع على</th><th>لا يطّلع على</th></tr>
+        <tr><td>مدير العيادات الخارجية</td><td>كل التقارير الداخلية والدرجات واللوحة وسجل المهام</td><td>—</td></tr>
+        <tr><td>كاتب التقرير (صلاحية كتابة التقرير الداخلي)</td><td>التقارير اللي كتبها هو فقط، للقراءة</td><td>درجة الموظف، تقارير غيره. ولا يكتب تقريراً على نفسه</td></tr>
+        <tr><td>صاحب صلاحية دليل التقييم</td><td>هذه الصفحة: الجدارات والبنود والقواعد</td><td>أي درجة أو تقرير</td></tr>
+        <tr><td>الموظف</td><td>مهامه ومبادراته وحالتها</td><td>أي درجة أو تقرير داخلي</td></tr>
+      </table></div>
+      <p class="muted">الصلاحيات مفروضة في قاعدة البيانات نفسها، وليست إخفاء في الشاشة فقط.</p>
+    </section>
+
+    <section class="card" id="s8">
+      <h2>8. سجل التعديلات</h2>
+      <ul>
+        <li><b>12 ديسمبر 2026:</b> الإصدار 2 (تجربة): الجدارات الثلاث بأوزان 34/33/33 ونموذج القيادات (8)، الأصل 3، بنود الإصدار 2 بقيمها، مستوى موارد المتوقع، فئة ونموذج لكل موظف، منع الكتابة على النفس، اطلاع الكاتب على تقاريره. المهام: وقت الاستحقاق، «تُحتسب في التقييم»، «أنجزها» وسجل الحركات، الجداول الدورية مع تخطي الإجازة.</li>
+        <li><b>18 نوفمبر 2026:</b> الإصدار 1: سبع جدارات، الأصل 4، كل بند ±0.25.</li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="credit"><div>Prepared by</div><strong>Khalid Rumayh Alrumayh</strong><span>Information Systems Specialist</span></div>
+</main>
+
+<script>
+(function () {
+  var SB = "https://omugonzzrulsdpnycact.supabase.co", KEY = "sb_publishable_f3IjPvIbMruO9jGb4SmT7Q_NOqgEbXs", STORE = "sb-omugonzzrulsdpnycact-auth-token";
+  var $ = function (id) { return document.getElementById(id); };
+  function el(t, txt, cls) { var e = document.createElement(t); if (txt != null) e.textContent = txt; if (cls) e.className = cls; return e; }
+  function read() { try { return JSON.parse(localStorage.getItem(STORE) || "null"); } catch (e) { return null; } }
+  async function refresh(s) {
+    var r = await fetch(SB + "/auth/v1/token?grant_type=refresh_token", { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify({ refresh_token: s.refresh_token }) });
+    if (!r.ok) return null; var n = await r.json(); try { localStorage.setItem(STORE, JSON.stringify(n)); } catch (e) {} return n;
+  }
+  function deny(t) { $("gateMsg").textContent = t; }
+  var COMP = {}, SIGN = { "+": "إيجابي", "-": "سلبي", "±": "إيجابي أو سلبي" };
+  function render(d) {
+    var c = d.cycle;
+    $("state").textContent = c.live ? "الإصدار 2 مفعّل لدورة " + c.year + "." : "الإصدار 2 في فترة تجربة لدورة " + c.year + ": يعمل عند المدير فقط حتى يعتمده.";
+    $("period").textContent = "دورة " + c.year + ": من " + c.starts_on + " إلى " + c.ends_on + ". تقارير ديسمبر تدخل في السنة التالية.";
+    d.competencies.forEach(function (k) { COMP[k.model + ":" + k.key] = k.name; COMP[k.key] = COMP[k.key] || k.name; });
+    var t = $("compTbl"); t.append(Object.assign(el("tr"), { innerHTML: "<th>النموذج</th><th>الجدارة</th><th>الوزن</th>" }));
+    d.competencies.forEach(function (k) { var tr = el("tr"); tr.append(el("td", k.model === "staff" ? "الموظفين" : "القيادات"), el("td", k.name), el("td", (+k.weight) + "%")); t.append(tr); });
+    var rules = [
+      "كل جدارة تبدأ من " + (+c.base) + " لكل الموظفين، والحد الأعلى " + (+c.max) + " والأدنى " + (+c.min) + ".",
+      "كل بند يُختار في التقرير الداخلي (بما فيه «أخرى») يُضاف بقيمته في التقرير الإيجابي ويُخصم في السلبي. القيمة 0.25 ما لم يُذكر غيرها، والخروج بدون إذن أو قبل نهاية الوردية 0.50 حتى لا يكون ترك الاستئذان أفضل من طلبه.",
+      "لا تُحتسب بنود الحضور والانصراف في أي شهر كان فيه الموظف في إجازة معتمدة 15 يوماً فأكثر. الإجازة المعتمدة نفسها لا يُخصم عليها.",
+      "في نموذج القيادات تُحسب بنود الجدارات الثلاث على نفس جداراتها، وبنود المشرفين على جدارات القيادة المرتبطة بها.",
+      "التقرير الملغى (في المرحلة 3) لا يُحتسب، ويبقى في السجل بسبب إلغائه."
+    ];
+    rules.forEach(function (r) { $("rules").append(el("li", r)); });
+    var box = $("itemsBox");
+    [["results", "التركيز على النتائج والجودة"], ["team", "العمل الجماعي والتواصل"], ["prof", "الاحترافية"], ["sup", "بنود المشرفين ونموذج القيادات"]].forEach(function (g) {
+      var its = d.items.filter(function (i) { return !i.legacy && (g[0] === "sup" ? i.applies_to === "supervisor" : i.applies_to === "all" && i.comp_staff === g[0]); });
+      if (!its.length) return;
+      box.append(el("h3", g[1]));
+      var tw = el("div", null, "tw"), tb = el("table");
+      tb.append(Object.assign(el("tr"), { innerHTML: "<th>البند</th><th>النوع</th><th>القيمة</th>" + (g[0] === "sup" ? "<th>الجدارة (موظفين / قيادات)</th>" : "") }));
+      its.forEach(function (i) {
+        var tr = el("tr"), td = el("td", i.text);
+        if (i.auto) td.append(el("span", "آلي", "tag"));
+        if (i.attendance) td.append(el("span", "حضور", "tag"));
+        tr.append(td, el("td", SIGN[i.sign], i.sign === "+" ? "pos" : i.sign === "-" ? "neg" : ""), el("td", (+i.value).toFixed(2)));
+        if (g[0] === "sup") tr.append(el("td", (COMP[i.comp_staff] || "—") + " / " + (COMP["leader:" + (i.comp_leader || i.comp_staff)] || "—")));
+        tb.append(tr);
+      });
+      tw.append(tb); box.append(tw);
+    });
+    var lt = $("legacyTbl");
+    lt.append(Object.assign(el("tr"), { innerHTML: "<th>بند نموذج 2026</th><th>يُحسب على</th><th>القيمة</th>" }));
+    d.items.filter(function (i) { return i.legacy; }).forEach(function (i) {
+      var tr = el("tr");
+      tr.append(el("td", i.text), el("td", i.comp_staff ? COMP[i.comp_staff] : "نموذج القيادات فقط: " + (COMP["leader:" + i.comp_leader] || "")), el("td", (+i.value).toFixed(2)));
+      lt.append(tr);
+    });
+    $("gate").classList.add("hidden");
+    $("doc").classList.remove("hidden");
+  }
+  async function go() {
+    var s = read();
+    if (!s || !s.access_token) return deny("هذه الصفحة لمن لديه صلاحية دليل التقييم. سجّل دخولك في منصة العيادات الخارجية ثم افتحها من جديد.");
+    if (s.expires_at && s.expires_at * 1000 < Date.now() + 30000) { s = s.refresh_token ? await refresh(s) : null; if (!s) return deny("انتهت جلستك. سجّل دخولك في المنصة من جديد."); }
+    try {
+      var r = await fetch(SB + "/rest/v1/rpc/opd_perf_guide_data", { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + s.access_token, "Content-Type": "application/json" }, body: "{}" });
+      if (!r.ok) return deny("هذه الصفحة لمدير العيادات الخارجية ولمن يعطيه صلاحية «دليل التقييم».");
+      var d = await r.json();
+      if (!d || !d.cycle) return deny("لا توجد دورة تقييم مُعدّة لهذه السنة.");
+      render(d);
+    } catch (e) { deny("تعذّر التحميل. تأكد من الاتصال وحاول مرة ثانية."); }
+  }
+  go();
+})();
+</script>
+</body>
+</html>
