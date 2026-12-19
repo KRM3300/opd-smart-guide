@@ -58,6 +58,22 @@
   .totals { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
   .totals span { border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; background: #f7fafc; }
   .hidden { display: none !important; }
+  .adminbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid var(--line2); border-radius: 14px; background: #eef6fc; margin: 4px 0 10px; }
+  .adminbar .btn { text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+  .adminbar .btn.alt { background: var(--card); color: var(--act); }
+  .dv-days { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 0 0 10px; }
+  .dv-days button { min-height: 52px; min-width: 0; width: 100%; padding: 4px 2px; font-size: 14px; line-height: 1.3; background: var(--card); color: var(--act); }
+  .dv-days button[aria-pressed="true"] { background: var(--act); color: #fff; }
+  .dv-days button.today:not([aria-pressed="true"]) { box-shadow: inset 0 -3px 0 var(--act); }
+  .dv-shift { border: 1px solid var(--line); border-radius: 14px; margin: 0 0 10px; overflow: hidden; background: var(--card); }
+  .dv-shift > h4 { margin: 0; padding: 8px 12px; background: #e8f0f6; font-size: 15px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .dv-shift > h4 small { font-weight: 500; color: var(--soft); }
+  .dv-role { display: flex; align-items: flex-start; gap: 8px; padding: 8px 12px; border-top: 1px solid var(--line); }
+  .dv-role .rn { flex: 0 0 96px; color: var(--soft); font-size: 14px; }
+  .dv-role .ps { flex: 1; font-weight: 600; font-size: 15px; }
+  .dv-role .ps .lbl { font-weight: 400; font-style: italic; color: var(--soft); }
+  .dv-leave { background: var(--leave-bg); color: var(--leave); border-radius: 10px; padding: 8px 12px; font-weight: 600; margin: 0 0 10px; }
+  .dv-day h3 { font-size: 17px; margin: 4px 0 8px; }
   .credit { direction: ltr; text-align: center; margin: 28px auto 0; padding-top: 12px; border-top: 1px solid var(--line); max-width: 340px; line-height: 1.6; }
   .credit div, .credit span { color: var(--soft); font-size: 14px; }
   .credit strong { display: block; font-size: 17px; }
@@ -101,6 +117,11 @@ window.OPD_GATE_READY=check();
 <header class="site-header"><div class="hwrap"><img class="site-logo" src="https://krm3300.github.io/outpatient-clinics-portal/assets/logo.webp" width="220" height="144" alt="شعار مستشفى الرس العام"><div class="site-titles"><span class="crumb">منصة العيادات الخارجية · دليل الموظف الذكي</span><h1>جدول الموظفين والإجازات</h1><p>جدول العيادات الخارجية لأربعة أسابيع، ومن في إجازة، وطلب إجازة جديدة.</p></div><div class="site-actions"><a class="back" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span>العودة للدليل</span></a><a class="back" href="https://krm3300.github.io/outpatient-clinics-portal/"><span>المنصة</span></a></div></div></header>
 <div class="wrap">
 
+  <div class="adminbar hidden" id="adminBar">
+    <strong>للمدير:</strong>
+    <a class="btn" href="https://krm3300.github.io/outpatient-clinics-portal/staff/#move">تعديل الجدول ونقل موظف</a>
+    <a class="btn alt" href="https://krm3300.github.io/outpatient-clinics-portal/staff/#leave">تسجيل إجازة لموظف</a>
+  </div>
   <div class="monthbar">
     <button class="alt" type="button" id="prev">الأسابيع السابقة</button>
     <strong id="monthTitle" aria-live="polite"></strong>
@@ -238,12 +259,71 @@ window.OPD_GATE_READY=check();
     $("monthTitle").textContent = "من " + dm(from) + " إلى " + dm(add(from, 27));
     $("schedule").replaceChildren(el("p", "جارٍ التحميل…", "muted"));
     try {
-      const data = await rpc("opd_team_month", { p_from: from });
-      $("schedule").replaceChildren(rosterGrid(from, data.roster, data.leaves));
+      MONTH = await rpc("opd_team_month", { p_from: from });
+      drawMonth();
     } catch (e) {
       const login = /permission|jwt|معتمد|denied/i.test(e.message);
       $("schedule").replaceChildren(el("p", login ? "سجّل دخولك بحساب المنصة لعرض جدول الفريق." : e.message, "msg bad"));
     }
+  }
+  /* [2026-12-20] الجوال: يوم واحد بالبطاقات بدل الجدول العريض */
+  let MONTH = null, dvDay = null;
+  const PHONE = window.matchMedia("(max-width: 700px)");
+  function drawMonth() {
+    if (!MONTH) return;
+    $("schedule").classList.toggle("rgwrap", !PHONE.matches);
+    $("prev").parentElement.classList.toggle("hidden", PHONE.matches);
+    if (!PHONE.matches) return $("schedule").replaceChildren(rosterGrid(from, MONTH.roster, MONTH.leaves));
+    if (!dvDay || dvDay < from || dvDay > add(from, 27)) {
+      const t0 = D(today()).getDay() >= 5 ? sundayOf(add(today(), 2)) : today();
+      dvDay = t0 >= from && t0 <= add(from, 27) ? t0 : from;
+    }
+    if (D(dvDay).getDay() === 5) dvDay = add(dvDay, 1);
+    $("schedule").replaceChildren(dayView(dvDay, MONTH.roster, MONTH.leaves));
+  }
+  function dayView(d, roster, leaves) {
+    const box = el("div", null, "dv-day"), sun = sundayOf(d), now = today();
+    const days = el("div", null, "dv-days");
+    for (const i of [0, 1, 2, 3, 4, 6]) {
+      const x = add(sun, i), b = el("button");
+      b.type = "button";
+      b.append(el("b", DAYS[D(x).getDay()]), el("br"), el("span", dm(x)));
+      b.setAttribute("aria-pressed", String(x === d));
+      if (x === now) b.classList.add("today");
+      b.onclick = () => { dvDay = x; if (x < from || x > add(from, 27)) { from = sundayOf(x); loadMonth(); } else drawMonth(); };
+      days.append(b);
+    }
+    const nav = el("div", null, "monthbar"), pw = el("button", "الأسبوع السابق", "alt"), nw = el("button", "الأسبوع التالي", "alt");
+    pw.type = nw.type = "button";
+    pw.onclick = () => { dvDay = add(sun, -7); if (dvDay < from) { from = sundayOf(dvDay); loadMonth(); } else drawMonth(); };
+    nw.onclick = () => { dvDay = add(sun, 7); if (dvDay > add(from, 27)) { from = sundayOf(dvDay); loadMonth(); } else drawMonth(); };
+    nav.append(pw, el("strong", dm(sun) + " – " + dm(add(sun, 6))), nw);
+    box.append(nav, days, el("h3", DAYS[D(d).getDay()] + " " + dm(d)));
+    const away = leaves.filter((l) => l.start <= d && l.end >= d);
+    const awayIds = new Set(away.map((l) => l.staff_id));
+    if (away.length) box.append(el("div", "في إجازة: " + away.map((l) => l.name).join("، "), "dv-leave"));
+    let ci = 0;
+    for (const [g, time, n] of GROUPS) {
+      const sec = el("section", null, "dv-shift"), h = el("h4", g);
+      h.append(el("small", time));
+      sec.append(h);
+      for (const [shift, role] of COLS.slice(ci, ci + n)) {
+        const shown = roster.filter((r) => r.shift === shift && r.role === role && applies(r, d) && !(r.staff_id && awayIds.has(r.staff_id)));
+        const row = el("div", null, "dv-role"), ps = el("div", null, "ps");
+        if (!shown.length) ps.append(el("span", "—", "lbl"));
+        shown.forEach((r, i) => { if (i) ps.append("، "); ps.append(el("span", r.name || r.label, r.staff_id ? "" : "lbl")); });
+        row.append(el("span", ROLE_NAMES[role], "rn"), ps);
+        sec.append(row);
+      }
+      ci += n;
+      box.append(sec);
+    }
+    return box;
+  }
+  PHONE.addEventListener("change", drawMonth);
+  /* شريط المدير: يظهر لحساب مدير المنصة فقط */
+  async function adminBar() {
+    try { if ((await rpc("opd_kpi_is_admin")) === true) $("adminBar").classList.remove("hidden"); } catch (e) {}
   }
   $("prev").onclick = () => { from = add(from, -28); loadMonth(); };
   $("next").onclick = () => { from = add(from, 28); loadMonth(); };
@@ -327,6 +407,7 @@ window.OPD_GATE_READY=check();
 
   loadMonth();
   Promise.resolve(window.OPD_GATE_READY).finally(() => {
+    adminBar();
     loadMe();
   });
 })();
