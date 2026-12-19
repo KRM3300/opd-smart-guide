@@ -405,8 +405,10 @@ window.OPD_GATE_READY=check();
   }
   $("mine").onclick = showMine;
 
-  loadMonth();
+  /* الجدول بعد ما يجهز الدخول (تجديد الجلسة)، عشان ما يطلع «سجّل دخولك» لحساب داخل */
+  $("schedule").replaceChildren(el("p", "جارٍ التحميل…", "muted"));
   Promise.resolve(window.OPD_GATE_READY).finally(() => {
+    loadMonth();
     adminBar();
     loadMe();
   });
